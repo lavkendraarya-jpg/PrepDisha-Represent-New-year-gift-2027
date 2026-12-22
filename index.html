@@ -1,0 +1,660 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10091c">
+<title>PrepDisha Represent | New Year 2027</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+ font-family:'Segoe UI',Arial,sans-serif;
+ background:#10091c;color:#fff;
+ overflow-x:hidden;
+}
+:root{
+ --gold:#ffdc91;
+ --pink:#ff6fa9;
+ --purple:#b879ff;
+}
+header{
+ padding:23px 12px;
+ text-align:center;
+ background:linear-gradient(120deg,#160a25,#482044,#160a25);
+ border-bottom:1px solid #c49a57;
+}
+.brand{
+ font-size:clamp(24px,6vw,36px);
+ font-weight:900;
+ color:var(--gold);
+ letter-spacing:2px;
+ text-shadow:0 0 18px #ffb74d;
+}
+.tagline{
+ font-size:11px;letter-spacing:3px;
+ color:#f5cce1;margin-top:8px;
+}
+.hero{
+ min-height:75vh;
+ display:flex;flex-direction:column;
+ justify-content:center;align-items:center;
+ text-align:center;padding:35px 15px;
+ background:radial-gradient(circle,#522044,#24112e 55%,#10091c);
+}
+.hero h2{color:var(--gold);font-size:24px}
+.hero p{color:#f6cfe0;margin:14px 0}
+.senderline{font-size:20px;margin:15px}
+.gift{
+ background:none;border:0;box-shadow:none;
+ font-size:100px;cursor:pointer;
+ animation:bounce 1.5s infinite;
+}
+@keyframes bounce{
+ 50%{transform:translateY(-15px) rotate(5deg)}
+}
+button{
+ border:0;border-radius:30px;padding:14px 23px;
+ font-weight:bold;font-size:15px;cursor:pointer;
+ background:linear-gradient(120deg,#ffdb8a,#ff78ad);
+ color:#29132a;
+ box-shadow:0 0 20px #ff78ad55;
+ transition:.3s;
+}
+button:active{transform:scale(.96)}
+.full{width:100%}
+section{padding:48px 15px}
+.celebration{
+ display:none;text-align:center;min-height:80vh;
+ background:radial-gradient(circle,#64264d,#210d2b 65%,#10091c);
+ overflow:hidden;
+}
+.celebration h1{
+ color:var(--gold);
+ font-size:clamp(38px,10vw,65px);
+ line-height:1.25;margin:35px 0;
+ text-shadow:0 0 25px #ffad44;
+ animation:shine 1.5s infinite alternate;
+}
+@keyframes shine{
+ to{text-shadow:0 0 35px #ff4b9b,0 0 50px #ffca71}
+}
+.emojis{font-size:30px;line-height:2.2}
+.card{
+ max-width:530px;margin:20px auto;
+ padding:25px 19px;
+ border:1px solid #bd955b;
+ border-radius:22px;
+ background:linear-gradient(145deg,#29132f,#481c40);
+ box-shadow:0 0 25px #e27da522;
+}
+.title{
+ color:var(--gold);font-size:27px;
+ text-align:center;margin-bottom:20px;
+}
+.sender-photo{
+ width:145px;height:145px;object-fit:cover;
+ border-radius:50%;border:4px solid var(--gold);
+ box-shadow:0 0 25px #ff75a5;
+ display:block;margin:15px auto;
+}
+.wish{
+ color:#ffe1ed;line-height:1.9;
+ text-align:center;font-size:16px;
+}
+.sender-name{
+ color:var(--gold);font-size:25px;
+ font-weight:bold;text-align:center;
+}
+.lucky-area{
+ background:radial-gradient(circle at top,#421b45,#140a20);
+}
+.lucky-card{
+ max-width:540px;margin:auto;
+ background:linear-gradient(145deg,#29132f,#421b40);
+ border:1px solid #d0a36b;
+ padding:25px 18px;border-radius:23px;
+ box-shadow:0 0 30px #c67cff22;
+ text-align:center;
+}
+.magic-icon{font-size:48px;margin:8px}
+.subtitle{color:#f5cce1;line-height:1.7;margin:12px 0}
+input,textarea{
+ width:100%;padding:14px;margin:9px 0;
+ border:1px solid #9e739d;border-radius:12px;
+ background:#160c20;color:white;font-size:16px;
+ outline:none;
+}
+input:focus,textarea:focus{border-color:var(--gold)}
+textarea{min-height:100px;resize:vertical}
+.result{
+ display:none;margin-top:22px;padding:22px 15px;
+ border:1px solid var(--gold);
+ border-radius:18px;
+ background:linear-gradient(140deg,#472047,#25112f);
+}
+.result.show{display:block;animation:reveal .9s ease}
+@keyframes reveal{
+ from{opacity:0;transform:scale(.65) rotate(-5deg);filter:blur(8px)}
+ to{opacity:1;transform:scale(1);filter:blur(0)}
+}
+.lucky-number{
+ font-size:65px;font-weight:900;
+ color:var(--gold);
+ text-shadow:0 0 25px #ffc65d;
+}
+.lucky-shayari{
+ line-height:2;font-size:17px;
+ color:#ffe7ef;margin:18px 0;
+ white-space:pre-line;
+}
+.gold-line{
+ height:1px;background:linear-gradient(90deg,transparent,#ffdc91,transparent);
+ margin:15px 0;
+}
+.create-area{background:#160c20}
+.preview{
+ display:none;padding:20px;margin-top:18px;
+ background:linear-gradient(145deg,#321536,#5b2047);
+ border:1px solid var(--gold);
+ border-radius:17px;
+}
+.preview img{
+ width:115px;height:115px;border-radius:50%;
+ object-fit:cover;border:3px solid var(--gold);
+ display:none;margin:12px auto;
+}
+.preview p{white-space:pre-line;line-height:1.8}
+.whatsapp{background:#119b59;color:white;margin-top:13px}
+footer{
+ text-align:center;padding:32px 12px;
+ background:#090610;border-top:1px solid #a47b50;
+}
+footer p{margin:13px 0;color:#f7ddeb}
+footer a{color:var(--gold);text-decoration:none}
+.social{
+ display:flex;justify-content:center;gap:12px;
+ flex-wrap:wrap;margin-top:20px;
+}
+.social a{
+ padding:12px 19px;border:1px solid #b78b58;
+ border-radius:30px;background:#201125;
+}
+.float{
+ position:fixed;top:-40px;z-index:20;
+ pointer-events:none;animation:fall linear forwards;
+}
+@keyframes fall{
+ to{transform:translateY(110vh) rotate(400deg);opacity:0}
+}
+#main{display:none}
+.note{font-size:12px;color:#cbb6c9;line-height:1.6;margin-top:12px}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="brand">✨ PrepDisha Represent ✨</div>
+ <div class="tagline">DREAM • HOPE • HAPPINESS • CELEBRATION</div>
+ <p style="color:#ffe1ed;margin-top:12px">Special New Year Surprise 2027 ❤️</p>
+</header>
+
+<!-- GIFT OPENING -->
+<section class="hero" id="giftScreen">
+ <h2>🎁 A Special Gift For You 🎁</h2>
+ <div class="senderline">From: <b>Lavkendra Arya ❤️</b></div>
+ <button class="gift" onclick="openGift()" aria-label="Open gift">🎁</button>
+ <p>Touch The Gift & Discover Your Surprise</p>
+ <p style="color:var(--gold)">Something Magical Is Waiting For You ✨</p>
+</section>
+
+<div id="main">
+
+<!-- CELEBRATION -->
+<section class="celebration" id="celebration">
+ <div class="emojis">🎈 🎊 ❤️ 🎉 🍾 🎈</div>
+ <h1>HAPPY NEW YEAR<br>2027</h1>
+ <p style="font-size:18px;color:#ffe0ec">
+ New Year, New Dreams, New Happiness!
+ </p>
+ <div class="emojis" style="margin:25px">🎆 🎇 🎉 ❤️‍🔥 🎊</div>
+ <button onclick="document.getElementById('senderWish').scrollIntoView({behavior:'smooth'})">
+ Open Your Wishes 💌
+ </button>
+</section>
+
+<!-- SENDER WISH -->
+<section id="senderWish">
+ <h2 class="title">💌 A Special Wish For You</h2>
+ <div class="card">
+  <!-- Put sender.jpg in same folder as index.html -->
+  <img src="sender.jpg" class="sender-photo"
+  alt="Lavkendra Arya"
+  onerror="this.style.display='none'">
+
+  <div class="sender-name">Lavkendra Arya ❤️</div>
+  <div class="gold-line"></div>
+  <div class="wish">
+   आपको और आपके पूरे परिवार को नववर्ष 2027 की
+   हार्दिक शुभकामनाएँ! ❤️
+   <br><br>
+   मेरी दिल से यही दुआ है कि आने वाला नया साल
+   आपके जीवन में ढेर सारी खुशियाँ, अच्छा स्वास्थ्य,
+   सफलता और सुख-समृद्धि लेकर आए।
+   <br><br>
+   आपके घर में हमेशा प्यार और मुस्कान बनी रहे।
+   हर सपना पूरा हो और हर दिन नई खुशियाँ लेकर आए।
+   <br><br>
+   आपका पूरा परिवार हमेशा खुशहाल और मुस्कुराता रहे।
+   <br><br>
+   <b style="color:#ffdc91">With Love & Best Wishes ❤️</b>
+  </div>
+ </div>
+</section>
+
+<!-- MAGICAL LUCKY WISHES -->
+<section class="lucky-area" id="lucky">
+ <div class="lucky-card">
+  <div class="magic-icon">🔮✨</div>
+  <h2 class="title">Discover Your Lucky Wish</h2>
+  <p class="subtitle">
+   Type Your Name To Get Your Lucky Wishes
+   <br>अपना नाम लिखें और अपनी किस्मत की खास शायरी पाएँ।
+  </p>
+
+  <input id="luckyName" type="text"
+  placeholder="Enter Your Name / अपना नाम लिखें">
+
+  <button class="full" onclick="revealLucky()">
+   ✨ REVEAL MY LUCKY WISH ✨
+  </button>
+
+  <div id="luckyResult" class="result">
+   <p style="color:#f6cce1">YOUR NAME</p>
+   <h2 id="resultName" style="color:white;margin:10px"></h2>
+   <p style="color:#ffdc91">YOUR LUCKY NUMBER</p>
+   <div class="lucky-number" id="luckyNumber"></div>
+   <p style="color:#f5cce1">YOUR ALPHABET</p>
+   <h2 id="luckyLetter" style="color:#ffdc91"></h2>
+   <div class="gold-line"></div>
+   <h3 style="color:#ffdc91">💖 YOUR SPECIAL SHAYARI 💖</h3>
+   <div class="lucky-shayari" id="shayariText"></div>
+   <p style="color:#ffdc91">✨ Made Specially For You ✨</p>
+   <button onclick="shareLucky()">📲 Share My Lucky Wish</button>
+  </div>
+  <p class="note">
+   A = 1, B = 2, C = 3 ... Z = 26
+   <br>हर अक्षर की अपनी अलग शायरी है।
+  </p>
+ </div>
+</section>
+
+<!-- CREATE PERSONAL WISH -->
+<section class="create-area">
+ <h2 class="title">🎁 Create Your Own Wish</h2>
+ <div class="card">
+  <p class="subtitle">अपनी फोटो और नाम लगाकर अपनी Wish तैयार करें।</p>
+
+  <input type="text" id="myName" placeholder="Enter Your Name">
+  <input type="file" id="myPhoto" accept="image/*">
+  <textarea id="myMessage" placeholder="Write Your Wishes...">Happy New Year 2027! ❤️ Wishing you and your family happiness, success and endless blessings!</textarea>
+
+  <button class="full" onclick="createPreview()">✨ CREATE MY WISH</button>
+
+  <div class="preview" id="preview">
+   <h2 style="color:#ffdc91">HAPPY NEW YEAR 2027</h2>
+   <img id="myPreviewPic" alt="Your picture">
+   <h3 id="myPreviewName"></h3>
+   <p id="myPreviewMessage" style="margin:15px 0"></p>
+  </div>
+
+  <button class="whatsapp full" onclick="sharePersonalWish()">
+   📲 SHARE ON WHATSAPP
+  </button>
+  <p class="note">फोटो शेयरिंग की उपलब्धता आपके मोबाइल ब्राउज़र पर निर्भर करेगी।</p>
+ </div>
+</section>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+ <p>Created: <b style="color:#ffdc91">Lavkendra Arya ❤️</b></p>
+ <p>Contact:
+ <a href="mailto:lavkendraarya@gmail.com">lavkendraarya@gmail.com</a>
+ </p>
+
+ <div class="social">
+  <a href="https://www.instagram.com/me_lavkendra__arya___91?bqrl=MTRhY2Z2Z3V0eTN1bg=="
+  target="_blank" rel="noopener">📸 Instagram</a>
+
+  <a href="https://www.facebook.com/lavkendraarya007"
+  target="_blank" rel="noopener">🔵 Facebook</a>
+ </div>
+
+ <p style="font-size:12px;color:#bba6b9;margin-top:28px">
+  Made With ❤️ By Lavkendra Arya
+  <br>© 2027 PrepDisha Represent
+ </p>
+</footer>
+
+<script>
+
+// 26 SHAYARI - A=1 TO Z=26
+const shayari = [
+`नया साल नई खुशियों की सौगात लेकर आए,
+हर चेहरे पर मुस्कान और हर दिन खास बन जाए।
+जो अधूरे हैं सपने, वो पूरे हो जाएँ,
+आपके जीवन में खुशियों के फूल खिल जाएँ। ❤️`,
+
+`ना कोई गम हो, ना कोई परेशानी हो,
+हर दिन खुशियों की नई कहानी हो।
+आपके परिवार पर रहे खुशियों की बहार,
+मुबारक हो आपको नया साल बार-बार। 🌹`,
+
+`कुछ यादें पुरानी साथ लेकर चलेंगे,
+कुछ नए सपने आँखों में सजाएँगे।
+2027 में बस इतनी सी दुआ है,
+आप जहाँ रहें, खुशियाँ वहीं पाएँगे। ❤️`,
+
+`चाँद की रोशनी आपके आँगन में हो,
+खुशियों की महक आपके दामन में हो।
+हर ख्वाहिश आपकी पूरी हो जाए,
+नया साल आपके लिए जन्नत बन जाए। ✨`,
+
+`साल बदले, कैलेंडर बदले,
+बदले हर मौसम और नज़ारे।
+पर अपनों का प्यार कभी कम ना हो,
+खुशियों से भरे रहें जीवन के किनारे। ❤️`,
+
+`हर सुबह उम्मीदों का पैगाम लाए,
+हर शाम खुशियों के नाम हो जाए।
+दुआ है इस नए साल में,
+आपके घर का हर कोना मुस्कुराए। 🌸`,
+
+`फूलों की तरह महकता रहे आपका संसार,
+सितारों की तरह चमकता रहे आपका परिवार।
+ना आए कभी जिंदगी में दुखों की रात,
+Happy New Year हो हर दिन और हर बात। 💖`,
+
+`बीते साल की हर कड़वाहट भुला देना,
+नए साल को मुस्कुराकर अपना लेना।
+जो मिला उसका शुक्रिया अदा करना,
+जो चाहिए उसके लिए सपने सजा लेना। 🌹`,
+
+`आपकी हँसी कभी कम ना हो,
+आँखों में कोई गम ना हो।
+2027 ऐसा खूबसूरत साल बने,
+जिसकी खुशियों का कोई अंत ना हो। ❤️`,
+
+`रिश्तों में मिठास बनी रहे,
+अपनों का साथ हमेशा बना रहे।
+नया साल आपके लिए ऐसा हो,
+हर दिन खुशियों का त्योहार बना रहे। 🎉`,
+
+`हजारों खुशियाँ आपके नाम हों,
+हर सफलता आपके कदमों के साथ हो।
+दुआ है रब से बस इतनी सी,
+आपके परिवार पर खुशियों की बरसात हो। ❤️`,
+
+`नया साल है, नई शुरुआत करो,
+दिल में उम्मीदों की सौगात भरो।
+जो कल तक सिर्फ ख्वाब थे,
+उन्हें आज हकीकत बनाने की बात करो। ✨`,
+
+`दूरियाँ चाहे कितनी भी क्यों ना हों,
+दिलों में अपनों के लिए जगह बनी रहे।
+हर साल यूँ ही प्यार बढ़ता रहे,
+और चेहरे पर मुस्कान सजी रहे। 💕`,
+
+`ना दौलत की कमी हो, ना खुशियों का अभाव,
+आपके जीवन में बना रहे अपनों का लगाव।
+हर दिन सफलता की नई पहचान हो,
+2027 आपके लिए सबसे शानदार हो। 🌺`,
+
+`नए साल की पहली किरण आपके नाम हो,
+हर खुशी आपके कदमों के साथ हो।
+मिले इतनी खुशियाँ आपको इस साल,
+कि हर दिन जिंदगी एक नया त्योहार हो। 🎊`,
+
+`कुछ रिश्ते दुआओं से बनते हैं,
+कुछ अपने दिल में बसते हैं।
+नए साल पर उन सबके लिए दुआ है,
+जो हमारी जिंदगी को खूबसूरत बनाते हैं। ❤️`,
+
+`हर सपना आपका साकार हो,
+हर मुश्किल का आसान समाधान हो।
+आपके घर में खुशियाँ ही खुशियाँ हों,
+और अपनों का हमेशा सम्मान हो। 🌹`,
+
+`आसमान में सितारे हजार रहें,
+आपके जीवन में खुशियों की बहार रहे।
+कभी उदासी दस्तक ना दे आपके दर पर,
+आपके चेहरे पर हमेशा मुस्कान रहे। 💖`,
+
+`पुराने साल को विदा कर मुस्कुराइए,
+नए साल का दिल से स्वागत कीजिए।
+हर पल को यादगार बनाइए,
+और जिंदगी को खुशियों से सजाइए। 🎉`,
+
+`रब से बस यही फरियाद रहे,
+आपके घर में सदा खुशियों की बरसात रहे।
+माता-पिता का आशीर्वाद बना रहे,
+और परिवार में हमेशा प्यार रहे। ❤️`,
+
+`ना बीते लम्हों का अफसोस रहे,
+ना आने वाले कल का डर रहे।
+हर पल में खुशियाँ मिलती रहें,
+आपका जीवन खुशियों से भर रहे। 🌸`,
+
+`खुशियों की महफिल सजे आपके नाम से,
+हर सुबह शुरू हो एक खूबसूरत पैगाम से।
+2027 में इतनी तरक्की मिले आपको,
+कि दुनिया पहचाने आपके काम से। ✨`,
+
+`आपके सपनों को नई उड़ान मिले,
+मेहनत को एक नई पहचान मिले।
+इस नए साल में हर कदम पर,
+आपको सफलता और सम्मान मिले। ❤️`,
+
+`हर मौसम आपके लिए बहार बने,
+हर दिन खुशियों का त्योहार बने।
+आपके अपनों की दुआ साथ रहे,
+और 2027 यादगार साल बने। 🎊`,
+
+`कभी रिश्तों में दूरी ना आए,
+कभी अपनों की आँख नम ना हो।
+हर घर में खुशियों का दीप जले,
+और किसी के चेहरे पर गम ना हो। 🥰`,
+
+`नया साल है, नई कहानी लिखेंगे,
+हर लम्हे में खुशियों की निशानी लिखेंगे।
+आप और आपका परिवार हमेशा मुस्कुराता रहे,
+2027 को जिंदगी की सबसे खूबसूरत याद बनाएँगे। ❤️`
+];
+
+// Hindi first-letter to English alphabet
+const hindiMap = {
+'अ':'A','आ':'A','इ':'I','ई':'I','उ':'U','ऊ':'U','ऋ':'R','ए':'E','ऐ':'A','ओ':'O','औ':'A',
+'क':'K','ख':'K','ग':'G','घ':'G','ङ':'N',
+'च':'C','छ':'C','ज':'J','झ':'J','ञ':'N',
+'ट':'T','ठ':'T','ड':'D','ढ':'D','ण':'N',
+'त':'T','थ':'T','द':'D','ध':'D','न':'N',
+'प':'P','फ':'F','ब':'B','भ':'B','म':'M',
+'य':'Y','र':'R','ल':'L','व':'V',
+'श':'S','ष':'S','स':'S','ह':'H',
+'क्ष':'K','त्र':'T','ज्ञ':'G'
+};
+
+let currentLucky=null;
+let currentName='';
+
+// Find first alphabet from English or Hindi name
+function getLetter(name){
+ let clean=name.trim();
+
+ // Direct English first letter
+ let english=clean.match(/[a-z]/i);
+ if(english){
+  return english[0].toUpperCase();
+ }
+
+ // Hindi initial
+ for(let key of ['क्ष','त्र','ज्ञ']){
+  if(clean.startsWith(key))return hindiMap[key];
+ }
+
+ let first=[...clean][0];
+ return hindiMap[first] || null;
+}
+
+// Open gift
+function openGift(){
+ document.getElementById('giftScreen').style.display='none';
+ document.getElementById('main').style.display='block';
+ document.getElementById('celebration').style.display='block';
+ document.getElementById('celebration').scrollIntoView({behavior:'smooth'});
+ startMagic();
+}
+
+// Celebration effects
+function startMagic(){
+ const symbols=['❤️','💖','✨','🎈','🎊','🎉','❤️‍🔥'];
+ let count=0;
+
+ const timer=setInterval(()=>{
+  let item=document.createElement('div');
+  item.className='float';
+  item.innerText=symbols[Math.floor(Math.random()*symbols.length)];
+  item.style.left=Math.random()*100+'vw';
+  item.style.fontSize=(20+Math.random()*22)+'px';
+  item.style.animationDuration=(3+Math.random()*4)+'s';
+  document.body.appendChild(item);
+  setTimeout(()=>item.remove(),7000);
+  count++;
+  if(count>35)clearInterval(timer);
+ },230);
+}
+
+// Lucky wishes
+function revealLucky(){
+ const name=document.getElementById('luckyName').value.trim();
+
+ if(!name){
+  alert('Please enter your name!');
+  return;
+ }
+
+ const letter=getLetter(name);
+
+ if(!letter){
+  alert('Please enter a valid English or Hindi name.');
+  return;
+ }
+
+ const number=letter.charCodeAt(0)-64;
+
+ currentName=name;
+ currentLucky=number;
+
+ document.getElementById('resultName').textContent=name;
+ document.getElementById('luckyNumber').textContent=number;
+ document.getElementById('luckyLetter').textContent=letter+' = '+number;
+ document.getElementById('shayariText').textContent=shayari[number-1];
+
+ const result=document.getElementById('luckyResult');
+ result.classList.remove('show');
+ void result.offsetWidth;
+ result.classList.add('show');
+
+ result.scrollIntoView({behavior:'smooth',block:'nearest'});
+
+ startMagic();
+}
+
+// Share lucky wish
+function shareLucky(){
+ if(!currentLucky)return;
+
+ const text=
+ '🔮 MY LUCKY WISH 2027 🔮\n\n'+
+ 'Name: '+currentName+'\n'+
+ 'Lucky Alphabet: '+String.fromCharCode(64+currentLucky)+'\n'+
+ 'Lucky Number: '+currentLucky+'\n\n'+
+ shayari[currentLucky-1]+'\n\n'+
+ 'Discover your Lucky Wish too! ❤️\n'+location.href;
+
+ window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank');
+}
+
+// Photo upload
+let photoData=null;
+
+document.getElementById('myPhoto').addEventListener('change',function(){
+ const file=this.files[0];
+ if(!file)return;
+
+ if(!file.type.startsWith('image/')){
+  alert('Please select an image.');
+  this.value='';
+  return;
+ }
+
+ if(file.size>5*1024*1024){
+  alert('Photo must be below 5 MB.');
+  this.value='';
+  return;
+ }
+
+ const reader=new FileReader();
+ reader.onload=e=>{
+  photoData=e.target.result;
+  const pic=document.getElementById('myPreviewPic');
+  pic.src=photoData;
+  pic.style.display='block';
+ };
+ reader.readAsDataURL(file);
+});
+
+// Create personal wish
+function createPreview(){
+ const name=document.getElementById('myName').value.trim();
+ const message=document.getElementById('myMessage').value.trim();
+
+ if(!name){
+  alert('Please enter your name!');
+  return;
+ }
+
+ document.getElementById('myPreviewName').textContent=name+' ❤️';
+ document.getElementById('myPreviewMessage').textContent=message;
+ document.getElementById('preview').style.display='block';
+ document.getElementById('preview').scrollIntoView({behavior:'smooth'});
+}
+
+// WhatsApp sharing
+async function sharePersonalWish(){
+ const name=document.getElementById('myName').value.trim();
+ const message=document.getElementById('myMessage').value.trim();
+
+ if(!name){
+  alert('Please enter your name!');
+  return;
+ }
+
+ const text=
+ '🎉 HAPPY NEW YEAR 2027 🎉\n\n'+
+ 'From: '+name+' ❤️\n\n'+
+ message+'\n\n'+
+ 'Discover your Lucky Wish here:\n'+location.href;
+
+ window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank');
+}
+
+</script>
+</body>
+</html>
+
